@@ -12,7 +12,11 @@ export default function App() {
   const darkMode = useStore((s) => s.darkMode)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode)
+    if (darkMode) {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
   }, [darkMode])
 
   return (
